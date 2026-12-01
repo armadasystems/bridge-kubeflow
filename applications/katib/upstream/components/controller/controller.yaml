@@ -6,8 +6,6 @@ metadata:
   namespace: kubeflow
   labels:
     katib.kubeflow.org/component: controller
-  annotations:
-    argocd.argoproj.io/sync-wave: "0"
 spec:
   replicas: 1
   selector:
@@ -60,6 +58,15 @@ spec:
               name: katib-config
               subPath: katib-config.yaml
               readOnly: true
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            runAsUser: 1000
+            seccompProfile:
+              type: RuntimeDefault
+            capabilities:
+              drop:
+              - ALL
       volumes:
         - name: cert
           secret:

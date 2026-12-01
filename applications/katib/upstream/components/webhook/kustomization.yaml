@@ -4,6 +4,3 @@ kind: Kustomization
 
 resources:
   - webhooks.yaml
-
-commonAnnotations:
-  argocd.argoproj.io/sync-wave: "0"

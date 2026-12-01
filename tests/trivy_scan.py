@@ -17,16 +17,61 @@ import json
 import glob
 from prettytable import PrettyTable
 
+def get_trivy_binary():
+    # Check both GitHub Actions and local installation directories
+    for directory in ["/tmp/usr/local/bin", os.path.expandvars("$HOME/.local/bin")]:
+        trivy_path = os.path.join(directory, "trivy")
+        if os.path.isfile(trivy_path):
+            return trivy_path
+    return "trivy"
+
 # Dictionary mapping Kubeflow workgroups to directories containing kustomization files
 wg_dirs = {
-    "katib": "../applications/katib/upstream/installs",
-    "pipelines": "../applications/pipeline/upstream/env/cert-manager/platform-agnostic-multi-user",
-    "trainer": "../applications/training-operator/upstream/overlays ../applications/trainer/overlays",
-    "manifests": "../common/cert-manager/cert-manager/base ../common/cert-manager/kubeflow-issuer/base ../common/istio/istio-crds/base ../common/istio/istio-namespace/base ../common/istio/istio-install/overlays/oauth2-proxy ../common/oauth2-proxy/overlays/m2m-self-signed ../common/dex/overlays/oauth2-proxy ../common/knative/knative-serving/overlays/gateways ../common/knative/knative-eventing/base ../common/istio/cluster-local-gateway/base ../common/kubeflow-namespace/base ../common/kubeflow-roles/base ../common/istio/kubeflow-istio-resources/base",
-    "workbenches": "../applications/pvcviewer-controller/upstream/base ../applications/admission-webhook/upstream/overlays ../applications/centraldashboard/overlays ../applications/jupyter/jupyter-web-app/upstream/overlays ../applications/volumes-web-app/upstream/overlays ../applications/tensorboard/tensorboards-web-app/upstream/overlays ../applications/profiles/upstream/overlays ../applications/jupyter/notebook-controller/upstream/overlays ../applications/tensorboard/tensorboard-controller/upstream/overlays",
-    "kserve": "../applications/kserve - ../applications/kserve/models-web-app/overlays/kubeflow",
-    "model-registry": "../applications/model-registry/upstream/overlays/db ../applications/model-registry/upstream/options/istio ../applications/model-registry/upstream/options/ui/overlays/istio",
-    "spark": "../applications/spark/spark-operator/overlays/kubeflow",
+    "katib": [
+        "../applications/katib/upstream/installs",
+    ],
+    "pipelines": [
+        "../applications/pipeline/upstream/env/cert-manager/platform-agnostic-multi-user",
+    ],
+    "trainer": [
+        "../applications/trainer/overlays",
+        "../applications/training-operator/upstream/overlays",
+    ],
+    "manifests": [
+        "../common/cert-manager/overlays/kubeflow",
+        "../common/dex/overlays/oauth2-proxy",
+        "../common/istio/cluster-local-gateway/base",
+        "../common/istio/istio-crds/base",
+        "../common/istio/istio-install/overlays/oauth2-proxy",
+        "../common/istio/istio-namespace/base",
+        "../common/istio/kubeflow-istio-resources/base",
+        "../common/knative/knative-eventing/base",
+        "../common/knative/knative-serving/overlays/gateways",
+        "../common/kubeflow-namespace/base",
+        "../common/kubeflow-roles/base",
+        "../common/oauth2-proxy/overlays/m2m-dex-and-kind",
+        "../common/oauth2-proxy/overlays/m2m-dex-only",
+    ],
+    "workspaces": [
+        # kubeflow/dashboard
+        "../applications/dashboard/upstream/centraldashboard/overlays",
+        "../applications/dashboard/upstream/poddefaults-webhooks/overlays",
+        "../applications/dashboard/upstream/profile-controller/overlays",
+        # kubeflow/notebooks
+        "../applications/notebooks-v1/upstream",
+    ],
+    "kserve": [
+        "../applications/kserve",
+        "../applications/kserve/models-web-app/overlays/kubeflow",
+    ],
+    "model-registry": [
+        "../applications/model-registry/upstream/options/istio",
+        "../applications/model-registry/upstream/options/ui/overlays/istio",
+        "../applications/model-registry/upstream/overlays/db",
+    ],
+    "spark": [
+        "../applications/spark/spark-operator/overlays/kubeflow",
+    ],
 }
 
 DIRECTORY = "../image_lists"
@@ -73,7 +118,7 @@ def extract_images(version):
 
     for wg, dirs in wg_dirs.items():
         wg_images = set()  # Collect unique images for this workgroup
-        for dir_path in dirs.split():
+        for dir_path in dirs:
             for root, _, files in os.walk(dir_path):
                 for file in files:
                     if file in [
@@ -176,7 +221,7 @@ for file in files:
         try:
             result = subprocess.run(
                 [
-                    "trivy",
+                    get_trivy_binary(),
                     "image",
                     "--format",
                     "json",
@@ -351,7 +396,7 @@ with open(summary_file, "r") as file:
 working_group_name_mapping = {
     "Katib": "Katib",
     "Pipelines": "Pipelines",
-    "Workbenches": "Workbenches(Notebooks)",
+    "Workspaces": "Workspaces(Notebooks)",
     "Kserve": "Kserve",
     "Manifests": "Manifests",
     "Trainer": "Trainer",

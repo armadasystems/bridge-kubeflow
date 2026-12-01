@@ -1,7 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: metadata-postgres-db
+  name: model-registry-db
   labels:
     component: db
 spec:
@@ -22,6 +22,7 @@ spec:
         seccompProfile:
           type: RuntimeDefault
         runAsNonRoot: true
+        fsGroup: 70
       containers:
       - name: db-container
         image: postgres
@@ -30,9 +31,9 @@ spec:
             value: /var/lib/postgresql/data/pgdata
         envFrom:
         - configMapRef:
-            name: metadata-registry-db-parameters
+            name: model-registry-db-parameters
         - secretRef:
-            name: metadata-registry-db-secrets
+            name: model-registry-db-secrets
         ports:
         - name: postgres
           containerPort: 5432

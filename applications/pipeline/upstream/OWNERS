@@ -1,6 +1,8 @@
 approvers:
-  - gkcalat
-  - zijianjoy
+  - chensun
+  - HumairAK
 reviewers:
-  - gkcalat
-  - zijianjoy
+  - mprahl
+  - droctothorpe
+  - hbelmiro
+  - gmfrasca

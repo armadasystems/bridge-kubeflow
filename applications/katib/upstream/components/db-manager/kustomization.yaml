@@ -5,6 +5,3 @@ kind: Kustomization
 resources:
   - db-manager.yaml
   - service.yaml
-
-commonAnnotations:
-  argocd.argoproj.io/sync-wave: "0"

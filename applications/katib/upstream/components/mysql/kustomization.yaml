@@ -7,6 +7,3 @@ resources:
   - pvc.yaml
   - secret.yaml
   - service.yaml
-
-commonAnnotations:
-  argocd.argoproj.io/sync-wave: "0"

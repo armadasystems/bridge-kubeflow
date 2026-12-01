@@ -31,6 +31,3 @@ patches:
           metadata:
             labels:
               sidecar.istio.io/inject: "false"
-
-commonAnnotations:
-  argocd.argoproj.io/sync-wave: "0"
