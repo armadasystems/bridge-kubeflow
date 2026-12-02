@@ -648,7 +648,7 @@ For example, running the above command locally with required packages like _pass
   ```sh
   python3 -c 'from passlib.hash import bcrypt; import getpass; print(bcrypt.using(rounds=12, ident="2y").hash(getpass.getpass()))'
   Password:       <--- Enter the password here
-  $2y$12$vIm8CANhuWui0J1p3jYeGeuM28Qcn76IFMaFWvZCG5ZkKZ4MjTF4u <--- GENERATED_HASH_FOR_ENTERED_PASSWORD
+  $2y$12$<GENERATED_HASH> <--- GENERATED_HASH_FOR_ENTERED_PASSWORD
   ```
 
 #### Before Creating the Cluster:

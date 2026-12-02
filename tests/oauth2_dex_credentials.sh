@@ -38,15 +38,18 @@ EOF
   sleep 5
 fi
 
-# Create OIDC client secrets
+# Create OIDC client secrets. Caller must export OIDC_CLIENT_ID and OIDC_CLIENT_SECRET.
+: "${OIDC_CLIENT_ID:?OIDC_CLIENT_ID must be set}"
+: "${OIDC_CLIENT_SECRET:?OIDC_CLIENT_SECRET must be set}"
+
 kubectl create secret generic oidc-client-secret -n auth \
-  --from-literal=OIDC_CLIENT_ID=kubeflow-oidc-authservice \
-  --from-literal=OIDC_CLIENT_SECRET=pUBnBOY80SnXgjibTYM9ZWNzY2xreNGQok \
+  --from-literal=OIDC_CLIENT_ID="${OIDC_CLIENT_ID}" \
+  --from-literal=OIDC_CLIENT_SECRET="${OIDC_CLIENT_SECRET}" \
   --dry-run=client -o yaml | kubectl apply -f -
 
 kubectl create secret generic oidc-client-secret -n oauth2-proxy \
-  --from-literal=OIDC_CLIENT_ID=kubeflow-oidc-authservice \
-  --from-literal=OIDC_CLIENT_SECRET=pUBnBOY80SnXgjibTYM9ZWNzY2xreNGQok \
+  --from-literal=OIDC_CLIENT_ID="${OIDC_CLIENT_ID}" \
+  --from-literal=OIDC_CLIENT_SECRET="${OIDC_CLIENT_SECRET}" \
   --dry-run=client -o yaml | kubectl apply -f -
 
 if ! kubectl get deploy -n auth dex -o yaml | grep -q "OIDC_CLIENT_ID"; then
@@ -55,8 +58,8 @@ if ! kubectl get deploy -n auth dex -o yaml | grep -q "OIDC_CLIENT_ID"; then
     --dry-run=client -o yaml | kubectl apply -f -
     
   kubectl create secret generic oidc-client-secret -n auth \
-    --from-literal=OIDC_CLIENT_ID=kubeflow-oidc-authservice \
-    --from-literal=OIDC_CLIENT_SECRET=pUBnBOY80SnXgjibTYM9ZWNzY2xreNGQok \
+    --from-literal=OIDC_CLIENT_ID="${OIDC_CLIENT_ID}" \
+    --from-literal=OIDC_CLIENT_SECRET="${OIDC_CLIENT_SECRET}" \
     --dry-run=client -o yaml | kubectl apply -f -
 
   ./tests/dex_install.sh
