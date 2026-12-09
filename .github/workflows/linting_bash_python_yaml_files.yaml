@@ -10,7 +10,7 @@ jobs:
   format_python_files:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
 
     - name: Python Files Formatting Guidelines
       run: |
@@ -26,7 +26,7 @@ jobs:
             'black {source_file_or_directory}'
             to format python files.
         "
-    - uses: psf/black@stable
+    - uses: psf/black@d90b523343f036139c25bec90a5f3cc13945b33f # 26.12.0
       with:
         src: |
           ./common
@@ -35,7 +35,7 @@ jobs:
   format_YAML_files:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       with:
         fetch-depth: 0
 
@@ -91,7 +91,7 @@ jobs:
   format_bash_files:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       with:
         fetch-depth: 0
 
